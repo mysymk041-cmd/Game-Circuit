@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>موقع الألعاب</title>
+  <style>
+    body {
+      font-family: Arial, Tahoma;
+      background-color: #f0f0f0;
+      text-align: center;
+      padding: 50px;
+      direction: rtl;
+    }
+
+    .hidden { display: none; }
+
+    .game-button {
+      display: inline-block;
+      margin: 10px;
+      padding: 15px 20px;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .game-button:hover {
+      background-color: #2980b9;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 10px 15px;
+      font-size: 16px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #games-container {
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="welcome-screen">
+    <h1>منور الموقع 🌟</h1>
+    <p>حط اسمك وروح العب 🎮</p>
+    <input type="text" id="username" placeholder="اكتب اسمك هنا">
+    <br>
+    <button onclick="submitName()">يلا نبدأ</button>
+  </div>
+
+  <div id="mode-selection" class="hidden">
+    <h2 id="greeting"></h2>
+    <p>اختَر وضع اللعب:</p>
+    <button onclick="selectMode('فردي')">🎮 فردي</button>
+    <button onclick="selectMode('جماعي')">👥 جماعي</button>
+  </div>
+
+  <div id="games-container" class="hidden">
+    <h2>اختر لعبة:</h2>
+    <div id="games-list"></div>
+  </div>
+
+  <script>
+    function submitName() {
+      const name = document.getElementById("username").value.trim();
+      if (name === "") {
+        alert("فضلاً اكتب اسمك");
+        return;
+      }
+      document.getElementById("welcome-screen").classList.add("hidden");
+      document.getElementById("mode-selection").classList.remove("hidden");
+      document.getElementById("greeting").textContent = `عاشت الأسامي يا ${name} 🌟`;
+    }
+
+    function selectMode(mode) {
+      document.getElementById("mode-selection").classList.add("hidden");
+      document.getElementById("games-container").classList.remove("hidden");
+
+      const gamesList = document.getElementById("games-list");
+      gamesList.innerHTML = "";
+
+      for (let i = 1; i <= 20; i++) {
+        const btn = document.createElement("button");
+        btn.className = "game-button";
+        btn.textContent = `🎲 لعبة ${i}`;
+        // Placeholder: replace # with actual game links or logic later
+        btn.onclick = () => alert(`تشغيل لعبة ${i} في وضع ${mode}`);
+        gamesList.appendChild(btn);
+      }
+    }
+  </script>
+
+</body>
+</html>
